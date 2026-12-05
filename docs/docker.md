@@ -9,9 +9,11 @@ cd AutoTeam
 mkdir -p data
 cp .env.example data/.env
 
-# 编辑 data/.env
+# 编辑 data/.env（至少设置 API_KEY）
 docker compose up -d
 ```
+
+> 未设置 `API_KEY` 时，面板与 API 会以无鉴权状态运行在 `0.0.0.0:8787`，启动时仅输出告警。Docker 部署没有交互式配置向导，请在启动前先在 `data/.env` 中填好 `API_KEY`。
 
 常用命令：
 
