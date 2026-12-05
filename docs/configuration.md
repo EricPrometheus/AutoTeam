@@ -90,8 +90,7 @@ AutoTeam 现在支持同时维护多个邮箱服务实例：
 > 兼容性说明：
 >
 > - 旧版单服务 `.env` 仍然可用
-> - 配置面板保存后，会把默认服务镜像回 `MAIL_PROVIDER` 和对应的旧版 `CLOUDMAIL_*` / `CF_TEMP_EMAIL_*` 字段
-> - 非默认服务会保存在 `MAIL_SERVICES_JSON` 中
+> - 配置面板保存后，会把全部服务（含默认服务）都写入 `MAIL_SERVICES_JSON`，默认服务再额外镜像回 `MAIL_PROVIDER` 和对应的旧版 `CLOUDMAIL_*` / `CF_TEMP_EMAIL_*` 字段；手工维护 `.env` 时不要只写非默认服务而漏掉默认服务
 
 ## Sub2API 分组
 
