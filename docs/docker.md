@@ -89,11 +89,13 @@ PLAYWRIGHT_PROXY_URL=socks5://host.docker.internal:3333
 
 容器以 root 运行，`docker-entrypoint.sh` 会把 `/app/data` 下的文件设为可写。
 
-如果你在宿主机上看到部分认证文件类似：
+当前版本会把认证文件（`auths/codex-*.json`）和 `state.json` 统一设为 `0666`，API 启动时还会自动修复已有认证文件的权限，一般不需要手工处理。
+
+如果你在宿主机上看到部分旧认证文件类似：
 - `nobody:nogroup`
 - `600`
 
-通常不影响容器内运行；如需宿主机直接查看，可手动调整权限。
+通常不影响容器内运行；重启一次容器即可自动修正，或手动调整权限。
 
 ## 常见问题
 
