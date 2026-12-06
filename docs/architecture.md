@@ -34,6 +34,8 @@ AutoTeam 的目标不是单纯“多开号”，而是：
 active ──额度不足──> exhausted ──移出 Team──> standby
    ↑                                      │
    └──────── 额度恢复 / 登录成功 ──────────┘
+
+pending ──进入 Team──> auth_pending ──认证就绪──> active
 ```
 
 | 状态 | 含义 |
@@ -42,6 +44,9 @@ active ──额度不足──> exhausted ──移出 Team──> standby
 | `exhausted` | 当前在 Team 中，但额度不足，等待移出 |
 | `standby` | 已不在当前轮转席位中，等待后续复用 |
 | `pending` | 注册 / 创建流程尚未完成 |
+| `auth_pending` | 已在 Team 中，但 Codex 认证尚未就绪 |
+
+此外账号还有一个 `disabled` 标记（非落盘状态机的一部分）：被禁用的账号在接口 / 面板返回中会显示为 `disabled` 状态。
 
 ## 同步模型
 
@@ -90,7 +95,8 @@ http://localhost:1455/auth/callback
 | `api.py` | HTTP API、鉴权、后台任务、自动巡检 |
 | `accounts.py` | 本地账号池持久化 |
 | `account_ops.py` | 删除 / 清理 / 远端对账 |
-| `chatgpt_api.py` | 通过浏览器上下文调用 ChatGPT 内部接口 |
+| `chatgpt_api.py` | 调用 ChatGPT Team 内部接口（默认走 curl_cffi HTTP 传输，失败时回退 Playwright 浏览器） |
+| `chatgpt_transport.py` | ChatGPT Team API 的 curl_cffi HTTP 传输层 |
 | `codex_auth.py` | Codex OAuth、refresh、额度检查 |
 | `invite.py` | 自动注册流程 |
 | `cloudmail.py` | CloudMail 客户端 |
@@ -114,7 +120,9 @@ autoteam/
 │   ├── config.py               # 配置加载
 │   ├── accounts.py             # 账号池持久化
 │   ├── account_ops.py          # 删除 / 清理 / 对账
-│   ├── chatgpt_api.py          # ChatGPT Team 内部 API 调用
+│   ├── chatgpt_api.py          # ChatGPT Team 内部 API 调用（HTTP 优先，浏览器兜底）
+│   ├── chatgpt_transport.py    # curl_cffi HTTP 传输层
+│   ├── playwright_probe.py     # 短生命周期 Playwright 探针子进程
 │   ├── cloudmail.py            # CloudMail 客户端
 │   ├── cloudflare_temp_email.py # Cloudflare Temp Email 客户端
 │   ├── mail_provider.py        # 邮箱服务选择与账号绑定

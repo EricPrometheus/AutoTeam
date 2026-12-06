@@ -123,10 +123,12 @@ uv run autoteam cleanup 5
 uv run autoteam pull-cpa
 ```
 
-查看日志里的：
-- `local_kept_newer`
-- `cpa_duplicates_deleted`
-- `local_duplicates_deleted`
+`POST /api/sync/from-cpa` 的返回结果里包含这三个计数字段：
+- `local_kept_newer`（保留本地较新）
+- `cpa_duplicates_deleted`（CPA 去重）
+- `local_duplicates_deleted`（本地去重）
+
+反向同步的汇总日志里对应的是中文措辞「保留本地较新 / CPA去重 / 本地去重」；`pull-cpa` 命令行的汇总日志不打印这三项。
 
 ### 同账号在 CPA / 本地出现多个文件名不同的认证文件
 
@@ -150,7 +152,7 @@ uv run autoteam pull-cpa
 docker compose logs
 ```
 
-通常是配置缺失或连通性验证失败。
+缺配置不会导致容器重启：启动只检查 `API_KEY`，缺失时仅告警、照常启动；连通性也只在配置面板保存时验证，启动时不检测。请直接查看日志中的异常堆栈定位崩溃原因。
 
 ### `data` 目录没有写权限
 

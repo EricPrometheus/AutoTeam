@@ -2,16 +2,20 @@
 
 启动后访问 `http://localhost:8787/docs` 查看 Swagger 交互式文档。
 
-所有 `/api/*` 端点需要：
+配置了 `API_KEY` 时，除下面列出的例外接口外，所有 `/api/*` 端点都需要鉴权，支持两种方式：
 
 ```text
 Authorization: Bearer <API_KEY>
 ```
 
-但以下接口例外：
+或在 URL 上附加 `?key=<API_KEY>` 查询参数。
+
+但以下接口例外（无需鉴权）：
 - `/api/auth/check`
 - `/api/setup/status`
 - `/api/setup/save`
+
+> **注意**：未设置 `API_KEY` 时，所有 `/api/*` 端点不做鉴权，启动时仅输出一条告警、照常运行。Docker 部署没有交互式配置向导，请在启动前先在 `data/.env` 中设置 `API_KEY`。
 
 ## 即时返回接口
 
@@ -19,7 +23,7 @@ Authorization: Bearer <API_KEY>
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET | `/api/auth/check` | 验证 API Key |
+| GET | `/api/auth/check` | 验证 API Key（未配置 `API_KEY` 时始终成功） |
 | GET | `/api/setup/status` | 检查配置是否完整 |
 | POST | `/api/setup/save` | 保存初始配置 |
 | GET | `/api/config/runtime` | 获取运行配置字段 |

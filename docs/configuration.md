@@ -37,7 +37,7 @@ cp .env.example .env
 | `SUB2API_OPENAI_WS_MODE` | Sub2API OpenAI OAuth WS 模式（`off` / `ctx_pool` / `passthrough`） | 否（默认 `off`） |
 | `SUB2API_OPENAI_PASSTHROUGH` | Sub2API OpenAI passthrough（`true/false`） | 否（默认 `false`） |
 | `SUB2API_OVERWRITE_ACCOUNT_SETTINGS` | 同步时是否强制覆盖 AutoTeam 管理账号的默认设置 | 否（默认 `false`） |
-| `API_KEY` | Web 面板 / API 鉴权密钥 | 启动时必填（首次启动可自动生成） |
+| `API_KEY` | Web 面板 / API 鉴权密钥 | 启动时必填（首次启动可自动生成）；未设置时 API 不鉴权 |
 | `PLAYWRIGHT_PROXY_URL` | Playwright 浏览器代理 URL，如 `socks5://host:port` 或 `http://user:pass@host:port` | 否 |
 | `PLAYWRIGHT_PROXY_BYPASS` | Playwright 代理绕过列表，如 `localhost,127.0.0.1` | 否 |
 | `AUTO_CHECK_THRESHOLD` | 额度低于此百分比触发轮转 | 否（默认 `10`） |
@@ -90,8 +90,7 @@ AutoTeam 现在支持同时维护多个邮箱服务实例：
 > 兼容性说明：
 >
 > - 旧版单服务 `.env` 仍然可用
-> - 配置面板保存后，会把默认服务镜像回 `MAIL_PROVIDER` 和对应的旧版 `CLOUDMAIL_*` / `CF_TEMP_EMAIL_*` 字段
-> - 非默认服务会保存在 `MAIL_SERVICES_JSON` 中
+> - 配置面板保存后，会把全部服务（含默认服务）都写入 `MAIL_SERVICES_JSON`，默认服务再额外镜像回 `MAIL_PROVIDER` 和对应的旧版 `CLOUDMAIL_*` / `CF_TEMP_EMAIL_*` 字段；手工维护 `.env` 时不要只写非默认服务而漏掉默认服务
 
 ## Sub2API 分组
 

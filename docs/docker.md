@@ -9,9 +9,11 @@ cd AutoTeam
 mkdir -p data
 cp .env.example data/.env
 
-# 编辑 data/.env
+# 编辑 data/.env（至少设置 API_KEY）
 docker compose up -d
 ```
+
+> 未设置 `API_KEY` 时，面板与 API 会以无鉴权状态运行在 `0.0.0.0:8787`，启动时仅输出告警。Docker 部署没有交互式配置向导，请在启动前先在 `data/.env` 中填好 `API_KEY`。
 
 常用命令：
 
@@ -87,11 +89,13 @@ PLAYWRIGHT_PROXY_URL=socks5://host.docker.internal:3333
 
 容器以 root 运行，`docker-entrypoint.sh` 会把 `/app/data` 下的文件设为可写。
 
-如果你在宿主机上看到部分认证文件类似：
+当前版本会把认证文件（`auths/codex-*.json`）和 `state.json` 统一设为 `0666`，API 启动时还会自动修复已有认证文件的权限，一般不需要手工处理。
+
+如果你在宿主机上看到部分旧认证文件类似：
 - `nobody:nogroup`
 - `600`
 
-通常不影响容器内运行；如需宿主机直接查看，可手动调整权限。
+通常不影响容器内运行；重启一次容器即可自动修正，或手动调整权限。
 
 ## 常见问题
 
@@ -103,9 +107,7 @@ PLAYWRIGHT_PROXY_URL=socks5://host.docker.internal:3333
 docker compose logs
 ```
 
-通常是：
-- 配置缺失
-- 邮箱服务 / 远端同步服务连通性验证失败
+注意：缺配置不会导致容器重启——启动只检查 `API_KEY`，缺失时仅输出告警、照常启动；邮箱服务 / 远端同步的连通性也只在配置面板保存时验证，启动时不检测。请直接查看日志中的异常堆栈定位崩溃原因。
 
 ### `data` 目录没有写权限
 
